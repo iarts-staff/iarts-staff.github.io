@@ -248,3 +248,4 @@ dialog{transition:opacity .2s var(--ease),transform .24s var(--ease)}dialog::bac
 @media(max-width:1060px){.topr{top:0;margin:0;gap:8px;padding:8px 12px;background:var(--bg)}.topr>.bar{padding:4px 8px;border-radius:16px}.totr{border-radius:16px;padding:6px 14px}}
 @media(max-width:560px){.totr{padding:4px 12px;font-size:14px;gap:6px}.topr>.bar>svg{display:none}}
 .boot{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;color:var(--mute)}.boot svg{width:84px;color:#C19A5B;animation:bootp 1.6s ease-in-out infinite}@keyframes bootp{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.boot svg{animation:none}}
+.st .br{white-space:normal;text-wrap:balance}.st .br.two{font-size:calc(5.8*var(--u));line-height:1.5}.wd.st .br.two{font-size:calc(4.2*var(--u))}
