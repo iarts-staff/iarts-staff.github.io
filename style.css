@@ -279,7 +279,11 @@ dialog{transition:opacity .2s var(--ease),transform .24s var(--ease)}dialog::bac
 .hr.cl .hx :is(b,span){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .hb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .hm0{color:var(--mute);font-size:15px}.hm0.bad{color:var(--bad);font-size:14px}
-.hpic{flex:none;width:46px;padding:0;border:0;background:none!important;box-shadow:none!important;border-radius:8px;overflow:hidden;min-height:0;cursor:pointer}.hpic .gcard{width:46px;max-width:none;border-radius:8px;pointer-events:none}
+.hpic{flex:none;padding:0;border:0;background:none!important;box-shadow:none!important;border-radius:14px;overflow:hidden;min-height:0;cursor:pointer;display:block}.hpic .gcard{width:100%;max-width:none;border-radius:14px;pointer-events:none}
+.hcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.hc{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:12px;display:grid;grid-template-columns:208px minmax(0,1fr);gap:20px;align-items:center}.hc.np{grid-template-columns:1fr;padding:18px}
+.hc>div{display:grid;gap:6px;padding-inline-end:8px}.hc h2{font-size:22px;line-height:1.4}.hc p{color:var(--mute);font-size:15px}.hc .hb{margin-top:8px}
+.hnote.q{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 @media(max-width:700px){
 main:has(>.hm){padding-top:12px}.h2s>.hs:last-child:nth-child(odd){grid-column:1/-1}.hnm b{-webkit-line-clamp:2}.ht.em{gap:0;padding-block:8px 10px}.hg>.ht{flex-basis:100%}
 .hm,.hg{gap:10px}
@@ -292,3 +296,7 @@ main:has(>.hm){padding-top:12px}.h2s>.hs:last-child:nth-child(odd){grid-column:1
 .hnm{grid-template-columns:1fr 1fr;gap:8px}.hnm>div{padding:8px 12px}.hnm b{font-size:14px}
 .ht{padding:11px 14px 13px;gap:7px;border-radius:18px}}
 @media(max-width:360px){.hp .mybdg{--mw:100px}}
+@media(max-width:700px){.hcs{gap:10px}.hcs:not(.one){grid-template-columns:1fr 1fr}.hcs:not(.one)>:nth-child(odd):last-child{grid-column:1/-1;grid-template-columns:44% 1fr;align-items:center}
+.hcs:not(.one) .hc{grid-template-columns:1fr;gap:10px;padding:8px 8px 12px;align-content:start;border-radius:18px}.hcs.one .hc{grid-template-columns:46% minmax(0,1fr);gap:14px;padding:10px}
+.hc>div{padding-inline:4px;gap:3px}.hc h2{font-size:17px}.hc p{font-size:14px}.hc .btn{width:100%}.hc .hb{margin-top:6px}}
+@media(min-width:701px){.hp:not(:has(.hxx)){grid-template:"hi hi bd" auto "a b bd" 1fr/1fr 1fr auto}.hp:not(:has(.hxx)) .hs{display:grid;align-content:center;padding:14px 20px}.hp:not(:has(.hxx)) .hs i{font-size:15px}.hp:not(:has(.hxx)) .hs b{font-size:21px}.hp:not(:has(.h2s)) .h1s{grid-column:1/3}}
