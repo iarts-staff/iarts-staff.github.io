@@ -314,11 +314,23 @@ main:has(>.hm){padding-top:12px}.h2s>.hs:last-child:nth-child(odd){grid-column:1
 .fixn{min-height:48px;display:flex;align-items:center;padding:10px 14px;border-radius:12px;background:var(--fixbg,rgba(26,107,98,.09));font-weight:600;line-height:1.6}
 @media(min-width:761px){.stk:has(.acts) :is(th,td){padding-inline:8px}.stk .acts .row{flex-direction:column;align-items:stretch;gap:6px}.stk .acts{width:1%}}
 .stk td .mute.sm{white-space:normal}
-/* أربع خانات صغيرة: الفتح والغلق والسستم */
-.hxx{container-type:inline-size;display:grid;gap:10px}
-.hq{display:grid;grid-template-columns:1fr 1fr;gap:8px}@container(min-width:560px){.hq{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-.hq1{background:var(--card);border-radius:14px;padding:8px 12px 9px;min-width:0;display:flex;flex-direction:column}
+/* مجموعات الرئيسية: كل مجموعة بطاقة واحدة فيها خانتان متقابلتان */
+.hxx{container-type:inline-size;display:grid;gap:8px}
+.hq{background:var(--card);border-radius:14px;padding:8px 14px 10px;display:grid;grid-template-columns:1fr 1fr;row-gap:2px}
+.hq h2{grid-column:1/-1;font-size:15px;line-height:1.6;color:var(--teal)}
+.hq1{min-width:0;display:flex;flex-direction:column;padding-inline-end:12px}.hq1+.hq1{border-inline-start:1px solid var(--line);padding-inline:12px 0}
 .hq1 i{font-style:normal;font-size:13px;line-height:1.5;color:var(--mute)}.hq1 b{font-size:15px;font-weight:600;line-height:1.5}.hq1 .me{font-size:inherit}.hq1 small{font-size:13px;line-height:1.5;color:var(--mute)}
 .hq1 .k{color:var(--ok);font-weight:600}.hq1 .b{color:var(--bad);font-weight:600}.hq1 .w{color:var(--wait);font-weight:600}
-.hq1 .btn{margin-top:auto;min-height:40px;padding:4px 6px;font-size:14px;width:100%;translate:0 2px}.hq1 small{padding-bottom:6px}.hq1 small:last-child{padding:0}
+.hq1 .btn{margin-top:6px;min-height:40px;padding:4px 6px;font-size:14px;width:100%}
+@container(min-width:520px){.hq{grid-template-columns:84px 1fr 1fr;align-items:stretch;padding-block:9px}.hq h2{grid-column:1;align-self:center;font-size:16px}
+.hq1{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-content:center;padding-inline:14px}.hq1:nth-child(2){border-inline-start:1px solid var(--line)}.hq1+.hq1{padding-inline:14px 0}
+.hq1 :is(i,b,small){grid-column:1}.hq1 .btn{grid-area:1/2/span 3;width:auto;margin:0;align-self:center;padding:4px 12px}}
+/* مربعات الترحيب: بطاقة وحدة بدل مربعات منفصلة */
+.hp .h1s:has(>.top){background:var(--teal);border-radius:14px;gap:0}.hp .h1s:has(>.top)>.hs{background:none;border-radius:0}.hp .h1s:has(>.top)>.hs+.hs{border-inline-start:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.hp .h2s{background:var(--card);border-radius:14px;gap:0}.hp .h2s>.hs{background:none;border-radius:0}.hp .h2s>.hs+.hs{border-inline-start:1px solid var(--line)}.hp .h2s>.hs.hl{color:var(--wait)}
+@media(max-width:700px){.hp .h1s:has(>.top){align-content:center;align-self:end}.hp .h1s:has(>.top)>.hs+.hs{border-inline-start:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}}
+/* أوقات الإرفاق في سجل الفتح والغلق */
+.gt{display:grid;gap:10px;margin-bottom:16px}.gt h2{font-size:17px}.gts{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:0;background:var(--tealbg);border-radius:14px;padding:10px 14px;justify-content:start}.gts>div+div{border-inline-start:1px solid var(--edge);padding-inline-start:14px}
+.gts i{display:block;font-style:normal;font-size:14px;color:var(--mute)}.gts b{font-size:16px;font-weight:600;line-height:1.5}.gt ul{margin:0;padding-inline-start:18px;display:grid;gap:4px;color:var(--mute);font-size:15px;line-height:1.7}.gt li::marker{color:var(--teal)}
+@media(max-width:700px){.gts{padding:9px 12px}.gts>div+div{padding-inline-start:12px}.gts b{font-size:14px;white-space:nowrap}}
 @media(min-width:701px){.hc{grid-template-columns:132px minmax(0,1fr);gap:16px;padding:10px}.hc h2{font-size:19px}.hc>div{gap:2px}.hc .hb{margin-top:6px}.hp .mybdg{--mw:128px}}
