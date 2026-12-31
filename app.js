@@ -179,7 +179,7 @@ const inbox=()=>S.msgs.filter(m=>m.to===me||m.to==='all'||(m.to==='hr'&&isHR()))
 const canSales=()=>isHR()||myBooks().length>0;
 const gateBtn=(s,t)=>`<label class="btn p s">إرفاق صورة ${t==='open'?'الفتح':'الغلق'}<input class="vh" type="file" accept="image/*" data-c="gate" data-s="${s}" data-t="${t}"></label>`;
 /* أوقات الخانات: بداية ونهاية لكل خانة، والجمعة لحالها. open وclose للمتاحف، وsm وse لغلق السستم صباح ومساء */
-const WIN0={"openS":"10:00","open":"11:20","closeS":"21:00","close":"21:20","smS":"15:30","sm":"16:20","seS":"21:30","se":"22:20","openSF":"17:00","openF":"18:20","closeSF":"22:00","closeF":"22:20","smSF":"15:30","smF":"16:20","seSF":"22:30","seF":"23:20"};
+const WIN0={"openS":"10:00","open":"11:20","closeS":"21:30","close":"22:20","smS":"15:30","sm":"16:20","seS":"21:30","se":"22:20","openSF":"17:00","openF":"18:20","closeSF":"22:30","closeF":"23:20","smSF":"15:30","smF":"16:20","seSF":"22:30","seF":"23:20"};
 const wAt=(s,k,e)=>{const f=dow(s)===5?'F':'',n=k+(e?'':'S')+f;return S.set.smS?S.set[n]||WIN0[n]:WIN0[n]},wMs=(s,k,e)=>new Date(s+'T'+wAt(s,k,e)+':00+03:00').getTime();
 const inWin=(s,k,g=0)=>{const n=Date.now();return n>=wMs(s,k)&&n<=wMs(s,k,1)+g*6e4},wTxt=(s,k)=>`${clock(wAt(s,k))} إلى ${clock(wAt(s,k,1))}`;
 const gFrom=(s,t)=>wMs(s,t);
