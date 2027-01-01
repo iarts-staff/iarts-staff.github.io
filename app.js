@@ -162,7 +162,7 @@ function showPost(k,id,q){const mine=k==='bday'&&id===me,ws=mine?wishesOf(me):[]
 function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),3600)}
 const polishTables=r=>r.querySelectorAll('.stk').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(q=>[...q.children].forEach((c,i)=>{if(i&&h[i]&&!c.hasAttribute('colspan'))c.dataset.l=h[i]}))});
 let tw8;const watchTitle=r=>{tw8?.disconnect();const h=r.querySelector('main h1'),a=r.querySelector('.app');if(!h||!a||route==='home')return;tw8=new IntersectionObserver(v=>a.classList.toggle('past',!v[v.length-1].isIntersecting),{rootMargin:'-70px 0px 0px'});tw8.observe(h)};
-function modal(h,wide){const d=$('#dlg');d.className=wide?'wide':'';d.innerHTML=h;if(!d.open)d.showModal();hydrate(d)}
+function modal(h,wide){const d=$('#dlg');cardDrop(d);d.className=wide?'wide':'';d.innerHTML=h;if(!d.open)d.showModal();hydrate(d)}
 const mh=t=>`<div class="row sp"><h2>${t}</h2><button type="button" class="btn s" data-a="close">إغلاق</button></div>`;
 const close=()=>{$('#dlg').open&&$('#dlg').close()};
 let yes=null;function confirmBox(t,list,fn,label='متابعة'){yes=fn;modal(`<div class="stack">${mh(t)}${list.map(x=>`<p class="note">${esc(x)}</p>`).join('')}<div class="row"><button class="btn p" data-a="yes">${label}</button><button class="btn" data-a="close">تراجع</button></div></div>`)}
@@ -542,7 +542,7 @@ const kv=(l,c='')=>`<div class="kv ${c}">${l.filter(x=>x&&x[1]!==''&&x[1]!=null)
 let lastR='';
 function render(){const r=$('#root');document.documentElement.classList.toggle('still',lastR===me+route);lastR=me+route;if(!me||!U()||!U().active){me=null;r.innerHTML=loginView();return}
  autoCheck();repCheck();let n=navs();if(!n.some(x=>x[0]===route))route='home';const y=$('.nv')?.scrollTop,body=V[route]();n=navs();const u=U(),t=n.find(x=>x[0]===route)?.[1]||'',un=n.find(x=>x[0]==='msgs')[2],dark=document.documentElement.dataset.mode==='dark',g=x=>n.find(q=>q[0]===x);
- r.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand">${mark}<div><b>دار الفنون الإسلامية</b><span dir="ltr">House of Islamic Arts</span></div><button class="sq x" data-a="menu" aria-label="إغلاق القائمة">${icon('x')}</button></div><nav class="nv" aria-label="الصفحات">${navHTML(n)}</nav><div class="who">${avatar(u)}<div><b>${esc(u.name)}</b>${u.role==='emp'?esc(deptOf(u)||'موظف'):u.role==='hr'?'شؤون الموظفين':isDesk(u)?'الحساب الرسمي':u.role==='gm'?RN.gm:''}</div><button class="sq" data-a="logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">${icon('out')}</button></div></aside><div class="scrim" data-a="menu"></div>
+ cardDrop(r);r.innerHTML=`<div class="app"><aside class="side" id="side"><div class="brand">${mark}<div><b>دار الفنون الإسلامية</b><span dir="ltr">House of Islamic Arts</span></div><button class="sq x" data-a="menu" aria-label="إغلاق القائمة">${icon('x')}</button></div><nav class="nv" aria-label="الصفحات">${navHTML(n)}</nav><div class="who">${avatar(u)}<div><b>${esc(u.name)}</b>${u.role==='emp'?esc(deptOf(u)||'موظف'):u.role==='hr'?'شؤون الموظفين':isDesk(u)?'الحساب الرسمي':u.role==='gm'?RN.gm:''}</div><button class="sq" data-a="logout" aria-label="تسجيل الخروج" title="تسجيل الخروج">${icon('out')}</button></div></aside><div class="scrim" data-a="menu"></div>
  <div class="page"><div class="topr"><header class="bar">${mark}<b>${route==='home'?`<span>${t}</span>`:`<span class="bd8">${fd(today())}</span><span class="bt" aria-hidden="true">${t}</span>`}</b><button class="sq" data-a="mode" aria-label="${dark?'الوضع الفاتح':'الوضع الداكن'}">${icon(dark?'sun':'moon')}</button><button class="sq" data-a="go" data-r="msgs" aria-label="التنبيهات">${icon('bell')}${un?`<i>${un}</i>`:''}</button></header><button class="totr" data-a="train" aria-label="فتح منصة التدريب">${icon('certs')}<span>منصة التدريب</span></button></div><main>${body}</main></div>
  <nav class="tabs" aria-label="تنقل سريع">${tabsOf().map(x=>`<button data-a="go" data-r="${x}" class="${x===route?'on':''}" ${x===route?'aria-current="page"':''}>${icon(RI[x])}${g(x)[2]?`<i>${g(x)[2]}</i>`:''}<span>${SHORT[x]||g(x)[1]}</span></button>`).join('')}<button data-a="menu" aria-controls="side" class="${tabsOf().includes(route)?'':'on'}">${icon('more')}<span>المزيد</span></button></nav></div>`;
  if(y)$('.nv').scrollTop=y;const cur=$('.nv [aria-current]'),nv=$('.nv');if(cur&&nv){const a=cur.getBoundingClientRect(),b=nv.getBoundingClientRect();if(a.bottom>b.bottom-8)nv.scrollTop+=a.bottom-b.bottom+14;else if(a.top<b.top)nv.scrollTop-=b.top-a.top+8;const o=cur.closest('details');if(o){const h=o.getBoundingClientRect(),v=nv.getBoundingClientRect();if(h.bottom>v.bottom&&h.height<v.height)nv.scrollTop+=h.bottom-v.bottom+6}}polishTables(r);watchTitle(r);hydrate(r)}
@@ -722,13 +722,16 @@ function cardInto(host,html){FACES();const d=new DOMParser().parseFromString(htm
  [['dateAr','dateEn'],['monthAr','monthEn']].forEach(([a,b])=>{const e=R.querySelector(`[data-f=${a}]`);if(e&&!c[a]&&!c[b])e.parentNode.style.visibility='hidden'});
  if(c.photo){const p=R.querySelector('[data-photo]');p.src=c.photo;p.alt=c.nameAr}
  runCard(host,R,st)}
-function runCard(host,R,st){const box=R.getElementById('card'),stage=box.firstElementChild,fit=()=>stage.style.transform=`scale(${box.clientWidth/1080})`;fit();host._ro?.disconnect();(host._ro=new ResizeObserver(fit)).observe(box);
+function runCard(host,R,st){const box=R.getElementById('card'),stage=box.firstElementChild,fit=()=>{const w=box.clientWidth;if(w)stage.style.zoom=w/1080};fit();host._ro?.disconnect();(host._ro=new ResizeObserver(fit)).observe(box);
  /* الحركة يقودها عدّاد واحد بدل المتصفح: بعض أجهزة الآيباد تجمّد الحركة داخل الصفحة. تبدأ لما توصل البطاقة قدام العين وتقف لما تبتعد */
  host._io?.disconnect();cancelAnimationFrame(host._af);const L=box.getAnimations?box.getAnimations({subtree:true}):[];if(!L.length)return;
  L.forEach(a=>a.pause());let t=0,last=0,on=false,seen=false;const set=()=>L.forEach(a=>{a.currentTime=t}),
- step=n=>{if(!on||!host.isConnected)return;if(last)t+=Math.min(n-last,60);last=n;set();host._af=requestAnimationFrame(step)};set();
+ live=()=>!$('#dlg').open||$('#dlg').contains(host),step=n=>{if(!on||!host.isConnected)return;host._af=requestAnimationFrame(step);if(!live()||document.hidden){last=0;return}if(last&&n-last<30)return;if(last)t+=Math.min(n-last,80);last=n;set()};set();
  host._io=new IntersectionObserver(v=>{const r=v[v.length-1].intersectionRatio;if(r<.05){on=false;if(seen){t=0;set()}}else if(r>.3&&!on){on=seen=true;last=0;host._af=requestAnimationFrame(step)}},{threshold:[0,.05,.3,.5]});host._io.observe(host)}
 /* ---------- عرض النموذج الأصلي على الشاشة معبأً ---------- */
+/* البطاقات اللي انقفلت أو تبدلت صفحتها تنمسح من الذاكرة */
+const cardDrop=root=>root.querySelectorAll('.gcard').forEach(h=>{h._io?.disconnect();h._ro?.disconnect();cancelAnimationFrame(h._af);h._gone=1;const R=h.shadowRoot;if(!R)return;R.getElementById('card')?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());R.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));R.innerHTML=''});
+$('#dlg').addEventListener('close',()=>{if(!$('#dlg').open)cardDrop($('#dlg'))});
 let PF;const pFonts=()=>PF||(PF=['HIA Form Sans','HIA Form Serif'].map((n,i)=>{const f=new FontFace(n,`url(${PFT[i]})`,{weight:'700'});document.fonts.add(f);return f.load().catch(()=>{})}));
 const usd=n=>{const d=new Date((n-25569)*864e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}/${d.getUTCFullYear()}`};
 async function paperSVG(x,k){pFonts();const L=k==='leaves',out=[],ar=t=>/[\u0600-\u06FF]/.test(t);
@@ -761,7 +764,7 @@ const cardOf=html=>{const i=html.indexOf('const CARD=')+11;return JSON.parse(htm
 const lim=(p,ms=2500)=>Promise.race([Promise.resolve(p).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),ms))]);
 const photoURL=p=>slowPhoto(p);
 async function cardShow(f){if(f.dataset.oc)return occShow(f);const em='em'in f.dataset,k=em?f.dataset.em:f.dataset.bd,e=em?k==='demo'?DEMO:E(S.eom[k]):E(k),ph=photoURL(e&&e.photo),quick=await lim(ph,120)||'';
- try{const h=await(em?eomDoc(k,quick):cardDoc(k,quick));cardStill(f,cardOf(h),em);if(f.isConnected)cardInto(f,h)}catch(x){console.warn('card',x)}
+ try{const h=await(em?eomDoc(k,quick):cardDoc(k,quick));cardStill(f,cardOf(h),em);if(f.isConnected&&!f._gone)cardInto(f,h)}catch(x){console.warn('card',x)}
  if(!quick){const u=await ph;const g=u&&f.shadowRoot&&f.shadowRoot.querySelector('[data-photo]');if(g){g.src=u;if(e)g.alt=e.name}}}
 /* الصور تبقى محفوظة حتى لو كان مخزن المتصفح لا يعمل */
 if(!true){const g=getFile,p=putFile,K='hia-f-',old=id=>{try{const u=JSON.parse(localStorage.getItem(K+id));if(u){const r={blob:new Blob([Uint8Array.from(atob(u.d.split(',')[1]),c=>c.charCodeAt(0))],{type:u.type}),name:u.name,type:u.type,u:u.d};files.set(id,r);return r}}catch{}return null};
@@ -782,7 +785,7 @@ ACT.cheer=d=>{const e=d.id==='demo'?null:E(d.id);if(!e||!isGM())return;modal(`<f
 
 /* ---------- بطاقات المناسبات بتصاميمها كما أُرسلت ---------- */
 async function occShow(f){const k=f.dataset.oc;if(!OCD[k])return;f.innerHTML=`<img src="${CBG[k]}" alt="" style="display:block;width:100%;height:100%;object-fit:cover">`;
- try{const o=OCD[k]=OCD[k].h?OCD[k]:await(await fetch(`oc-${k}.json`)).json();FACES();const R=f.shadowRoot||f.attachShadow({mode:'open'}),st=document.createElement('style'),c=document.createElement('div');c.id='card';c.innerHTML=o.h;c.querySelectorAll('[data-k]').forEach(e=>e.src=o.i[e.dataset.k]);st.textContent=o.c+':host{display:block;overflow:hidden}#card{max-width:none!important;width:100%;text-align:start;line-height:normal;letter-spacing:normal;word-spacing:normal;font-weight:400;font-size:16px;white-space:normal;text-transform:none;text-indent:0}';R.innerHTML='';R.append(st,c);runCard(f,R,st)}catch(x){console.warn('card',x)}}
+ try{const o=OCD[k]=OCD[k].h?OCD[k]:await(await fetch(`oc-${k}.json`)).json();if(!f.isConnected||f._gone)return;FACES();const R=f.shadowRoot||f.attachShadow({mode:'open'}),st=document.createElement('style'),c=document.createElement('div');c.id='card';c.innerHTML=o.h;c.querySelectorAll('[data-k]').forEach(e=>e.src=o.i[e.dataset.k]);st.textContent=o.c+':host{display:block;overflow:hidden}#card{max-width:none!important;width:100%;text-align:start;line-height:normal;letter-spacing:normal;word-spacing:normal;font-weight:400;font-size:16px;white-space:normal;text-transform:none;text-indent:0}';R.innerHTML='';R.append(st,c);runCard(f,R,st)}catch(x){console.warn('card',x)}}
 ACT.reply=d=>{const m=S.msgs.find(x=>x.id===d.id);if(!m||!canReply(m))return;const e=E(m.from),t=/^رد: /.test(m.title)?m.title:'رد: '+m.title;modal(`<form data-f="msg">${mh('رد على '+esc(e.name))}<p class="note q">${esc(m.body)}</p><input type="hidden" name="to" value="${esc(['hr','owner'].includes(e.role)&&!isHR()?'hr':e.id)}"><input type="hidden" name="kind" value="رسالة"><input type="hidden" name="title" value="${esc(t)}"><label class="f">نص الرد<textarea name="body" rows="3" required></textarea></label><button class="btn p">إرسال الرد</button></form>`)};
 /* ---------- أيام الأوف يدويًا ---------- */
 for(let m=1;m<128;m++){const l=[0,1,2,3,4,5,6].filter(d=>m>>d&1),k='c'+l.join('');Object.defineProperty(PAIRS,k,{value:l});Object.defineProperty(PN,k,{value:l.map(d=>DN[d]).join(' و')})}
@@ -943,9 +946,13 @@ const TK='hia-staff-token',apiMem={};
 const tkGet=k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)||apiMem[k]||''}catch{return apiMem[k]||''}};
 const tkPut=(k,v)=>{apiMem[k]=v;try{localStorage.removeItem(k);sessionStorage.removeItem(k);if(v)localStorage.setItem(k,v)}catch{}};
 const apiErr=(m,s)=>Object.assign(Error(m),{status:s});
-async function api(a,b={},again){let j;
- try{const e=window.EARLY;window.EARLY=null;if(e&&a==='state')j=await e;else{const r=await fetch(window.API,{method:'POST',body:JSON.stringify({a:'hr.'+a,b,t:tkGet(TK)})});j=JSON.parse(await r.text())}}
- catch{if(again){await new Promise(r=>setTimeout(r,900));return api(a,b)}throw apiErr('تعذّر الاتصال. تأكد من الإنترنت وحاول مرة ثانية',502)}
+/* كل طلب له مهلة، عشان ما تعلق الصفحة لو ضاع الرد. طلبات القراءة يطلع لها طلب ثاني إذا تأخر الأول */
+const READ=['state','files','form','public'],LATE='الاتصال بطيء ولا وصل رد من الخادم. حاول مرة ثانية';
+const hit=(a,b,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(window.API,{method:'POST',body:JSON.stringify({a:'hr.'+a,b,t:tkGet(TK)}),signal:c.signal}).then(r=>r.text()).then(x=>JSON.parse(x)).catch(e=>{throw c.signal.aborted?Object.assign(Error('late'),{late:1}):e}).finally(()=>clearTimeout(t))};
+const first2=(p,a,b)=>new Promise((ok,no)=>{let n=1,done=0,last;const win=v=>{done=1;clearTimeout(t);ok(v)},lose=e=>{last=e;if(!--n&&!done){if(two)no(last);else{clearTimeout(t);more()}}};let two=0;const more=()=>{if(two||done)return;two=1;n++;hit(a,b,3e4).then(win,lose)},t=setTimeout(more,9e3);p.then(win,lose)});
+async function api(a,b={},again){let j;const slow=setTimeout(()=>{if(me&&!['files','form'].includes(a))toast(a==='upload'?'الرفع جارٍ، لا تقفل الصفحة':a==='save'?'الحفظ جارٍ، لحظات':'لحظات، الاتصال بطيء')},7e3);
+ try{const e=window.EARLY;window.EARLY=null;j=READ.includes(a)?await first2(e&&a==='state'?Promise.race([e,new Promise((_,no)=>setTimeout(()=>no(Error('late')),39e3))]):hit(a,b,39e3),a,b):await hit(a,b,a==='upload'?15e4:5e4)}
+ catch(e){throw apiErr(e.late||e.message==='late'?LATE:'تعذّر الاتصال. تأكد من الإنترنت وحاول مرة ثانية',502)}finally{clearTimeout(slow)}
  if(j.error){if(j.status===401&&a!=='login'){tkPut(TK,'');if(me){me=null;S=seed();base=null;pend=[];lock=false;close();render()}}throw apiErr(j.error,j.status)}
  if(j.token)tkPut(TK,j.token);return j.data}
 let base=null,pend=[],busy=false,later=0,stamp=0,sending=null;
@@ -1014,3 +1021,8 @@ window.addEventListener('beforeunload',e=>{if(busy||pend.length)e.preventDefault
 (async()=>{S=seed();if(!tkGet(TK)){render();return}bootView();try{start(await api('state',{},true))}catch(e){if(e.status===401){render();return}$('#root').innerHTML=`<div class="boot">${mark}<p>${esc(e.message)}</p><button class="btn p" id="retry">إعادة المحاولة</button></div>`;$('#retry').onclick=()=>location.reload()}})();
 let winSig='';const winNow=()=>me?['open','close','sm','se'].map(k=>+inWin(today(),k)).join('')+today():'';
 setInterval(()=>{const w=winNow();if(w===winSig)return;const f=winSig;winSig=w;if(f&&w){if(typing())later=1;else render()}},15e3);
+/* صفحة مفتوحة من أيام تحدّث نفسها للنسخة الجديدة، بشرط ما فيه كتابة ولا حفظ */
+const VER=(document.querySelector('script[src^="app.js"]')?.src.split('v=')[1])||'';let verAt=Date.now();
+const idle=()=>!busy&&!pend.length&&!queued&&!lock&&!typing();
+async function verCheck(){if(!VER||document.hidden||Date.now()-verAt<6e5||!idle())return;verAt=Date.now();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3),h=await(await fetch('./?n='+Date.now(),{cache:'no-store',signal:c.signal})).text();clearTimeout(t);const v=(/app\.js\?v=(\w+)/.exec(h)||[])[1];if(!v||v===VER||!idle())return;try{if(sessionStorage.getItem('hia-ver')===v)return;sessionStorage.setItem('hia-ver',v)}catch{return}location.reload()}catch{}}
+document.addEventListener('visibilitychange',verCheck);setInterval(verCheck,6e4);
