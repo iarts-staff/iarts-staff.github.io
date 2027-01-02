@@ -336,3 +336,7 @@ main:has(>.hm){padding-top:12px}.h2s>.hs:last-child:nth-child(odd){grid-column:1
 @media(min-width:701px){.hc{grid-template-columns:132px minmax(0,1fr);gap:16px;padding:10px}.hc h2{font-size:19px}.hc>div{gap:2px}.hc .hb{margin-top:6px}.hp .mybdg{--mw:128px}}
 .w1r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:12px 0;border-top:1px solid var(--edge)}.w1r:first-child{border-top:0}.w1r>div{grid-column:1/-1}.w1r small{display:block;color:var(--mute);line-height:1.6}.w1c td{text-align:center;white-space:nowrap}
 @media(min-width:640px){.w1r{grid-template-columns:minmax(0,1fr) 150px 150px}.w1r>div{grid-column:auto}}
+.shot{position:absolute;top:0;left:0;z-index:-1;opacity:0;pointer-events:none;color-scheme:light}.shot .paper{border:0;padding:0;width:100%}.shot .tw{overflow:visible}.shot .mus th:first-child{position:static}
+.sch table{table-layout:fixed}.sch th,.sch td{width:auto;white-space:normal;padding:7px 10px;vertical-align:middle}.sch h2{margin-top:10px}.sch .card{padding:0;border:0;box-shadow:none;background:none}.sch .mus th:first-child{width:150px;min-width:0;max-width:none}.sch .mlogo{width:76px;height:40px;margin:0 0 2px}
+.shot .sch .tw{border:1px solid #8a8a8a;border-radius:0;box-shadow:none}.sch .w1t th:nth-child(1){width:10%}.sch .w1t th:nth-child(2){width:23%}.sch .w1t th:nth-child(3){width:13%}.sch .w1t th:nth-child(4){width:32%}
+.pgp{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--edge);background:#fff}
