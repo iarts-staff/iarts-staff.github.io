@@ -162,7 +162,7 @@ function showPost(k,id,q){const mine=k==='bday'&&id===me,ws=mine?wishesOf(me):[]
 function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),3600)}
 const polishTables=r=>r.querySelectorAll('.stk').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(q=>[...q.children].forEach((c,i)=>{if(i&&h[i]&&!c.hasAttribute('colspan'))c.dataset.l=h[i]}))});
 let tw8;const watchTitle=r=>{tw8?.disconnect();const h=r.querySelector('main h1'),a=r.querySelector('.app');if(!h||!a||route==='home')return;tw8=new IntersectionObserver(v=>a.classList.toggle('past',!v[v.length-1].isIntersecting),{rootMargin:'-70px 0px 0px'});tw8.observe(h)};
-function modal(h,wide){const d=$('#dlg');cardDrop(d);d.className=wide?'wide':'';d.innerHTML=h;if(!d.open)d.showModal();hydrate(d)}
+function modal(h,wide){const d=$('#dlg');cStop();cardDrop(d);d.className=wide?'wide':'';d.innerHTML=h;if(!d.open)d.showModal();hydrate(d)}
 const mh=t=>`<div class="row sp"><h2>${t}</h2><button type="button" class="btn s" data-a="close">إغلاق</button></div>`;
 const close=()=>{$('#dlg').open&&$('#dlg').close()};
 let yes=null;function confirmBox(t,list,fn,label='متابعة'){yes=fn;modal(`<div class="stack">${mh(t)}${list.map(x=>`<p class="note">${esc(x)}</p>`).join('')}<div class="row"><button class="btn p" data-a="yes">${label}</button><button class="btn" data-a="close">تراجع</button></div></div>`)}
@@ -723,15 +723,23 @@ function cardInto(host,html){FACES();const d=new DOMParser().parseFromString(htm
  [['dateAr','dateEn'],['monthAr','monthEn']].forEach(([a,b])=>{const e=R.querySelector(`[data-f=${a}]`);if(e&&!c[a]&&!c[b])e.parentNode.style.visibility='hidden'});
  if(c.photo){const p=R.querySelector('[data-photo]');p.src=c.photo;p.alt=c.nameAr}
  runCard(host,R,st)}
-function runCard(host,R,st){const box=R.getElementById('card'),stage=box.firstElementChild,fit=()=>{const w=box.clientWidth;if(w)stage.style.zoom=w/1080};fit();host._ro?.disconnect();(host._ro=new ResizeObserver(fit)).observe(box);
+function runCard(host,R,st){const box=R.getElementById('card'),stage=box.firstElementChild,fit=()=>stage.style.transform=`scale(${box.clientWidth/1080})`;fit();host._ro?.disconnect();(host._ro=new ResizeObserver(fit)).observe(box);
  /* الحركة يقودها عدّاد واحد بدل المتصفح: بعض أجهزة الآيباد تجمّد الحركة داخل الصفحة. تبدأ لما توصل البطاقة قدام العين وتقف لما تبتعد */
  host._io?.disconnect();cancelAnimationFrame(host._af);const L=box.getAnimations?box.getAnimations({subtree:true}):[];if(!L.length)return;
  L.forEach(a=>a.pause());let t=0,last=0,on=false,seen=false;const set=()=>L.forEach(a=>{a.currentTime=t}),
  live=()=>!$('#dlg').open||$('#dlg').contains(host),step=n=>{if(!on||!host.isConnected)return;host._af=requestAnimationFrame(step);if(!live()||document.hidden){last=0;return}if(last&&n-last<30)return;if(last)t+=Math.min(n-last,80);last=n;set()};set();
  host._io=new IntersectionObserver(v=>{const r=v[v.length-1].intersectionRatio;if(r<.05){on=false;if(seen){t=0;set()}}else if(r>.3&&!on){on=seen=true;last=0;host._af=requestAnimationFrame(step)}},{threshold:[0,.05,.3,.5]});host._io.observe(host)}
 /* ---------- عرض النموذج الأصلي على الشاشة معبأً ---------- */
+/* البطاقة المصغرة: صورة ثابتة خفيفة، وتتحرك مرة وحدة وهي قدام العين ثم ترجع صورة. وحدة بس تتحرك في نفس الوقت، والنافذة تتحرك عادي */
+const CQ=[],CP={};let cCur=null,cTm=0;
+const cKey=f=>f.dataset.oc||'bd'+f.dataset.bd+'em'+f.dataset.em,inEye=f=>{const b=f.getBoundingClientRect();return b.height>0&&b.top>-b.height*.3&&b.bottom<innerHeight+b.height*.3};
+const cFree=h=>{h._io?.disconnect();h._ro?.disconnect();cancelAnimationFrame(h._af);const R=h.shadowRoot;if(!R)return;R.getElementById('card')?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());R.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));R.innerHTML='<slot></slot>'};
+const cStop=()=>{if(!cCur)return;clearTimeout(cTm);cFree(cCur);cCur=null};
+const cNext=()=>{for(let i=CQ.length;i--;)if(!CQ[i].f.isConnected||CQ[i].f._gone)CQ.splice(i,1);if(cCur&&!cCur.isConnected)cStop();if(cCur||$('#dlg').open||document.hidden)return;const i=CQ.findIndex(x=>inEye(x.f));if(i<0)return;const x=CQ.splice(i,1)[0];cCur=x.f;CP[cKey(x.f)]=Date.now();cTm=setTimeout(cStop,1e4);try{x.go()}catch(e){console.warn('card',e);cStop()}};
+setInterval(()=>{if(CQ.length)cNext()},700);
+const cPlay=(f,go)=>{if($('#dlg').contains(f))return go();if(Date.now()-(CP[cKey(f)]||0)<6e5)return;CQ.push({f,go})};
 /* البطاقات اللي انقفلت أو تبدلت صفحتها تنمسح من الذاكرة */
-const cardDrop=root=>root.querySelectorAll('.gcard').forEach(h=>{h._io?.disconnect();h._ro?.disconnect();cancelAnimationFrame(h._af);h._gone=1;const R=h.shadowRoot;if(!R)return;R.getElementById('card')?.getAnimations?.({subtree:true}).forEach(a=>a.cancel());R.querySelectorAll('img').forEach(i=>i.removeAttribute('src'));R.innerHTML=''});
+const cardDrop=root=>root.querySelectorAll('.gcard').forEach(h=>{h._gone=1;if(cCur===h)cStop();else cFree(h)});
 $('#dlg').addEventListener('close',()=>{if(!$('#dlg').open)cardDrop($('#dlg'))});
 let PF;const pFonts=()=>PF||(PF=['HIA Form Sans','HIA Form Serif'].map((n,i)=>{const f=new FontFace(n,`url(${PFT[i]})`,{weight:'700'});document.fonts.add(f);return f.load().catch(()=>{})}));
 const usd=n=>{const d=new Date((n-25569)*864e5);return`${d.getUTCMonth()+1}/${d.getUTCDate()}/${d.getUTCFullYear()}`};
@@ -764,9 +772,8 @@ const cardOf=html=>{const i=html.indexOf('const CARD=')+11;return JSON.parse(htm
 /* لا ننتظر الصورة أبدًا: البطاقة تتحرك فورًا، والصورة تدخل مكانها لما تجهز */
 const lim=(p,ms=2500)=>Promise.race([Promise.resolve(p).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),ms))]);
 const photoURL=p=>slowPhoto(p);
-async function cardShow(f){if(f.dataset.oc)return occShow(f);const em='em'in f.dataset,k=em?f.dataset.em:f.dataset.bd,e=em?k==='demo'?DEMO:E(S.eom[k]):E(k),ph=photoURL(e&&e.photo),quick=await lim(ph,120)||'';
- try{const h=await(em?eomDoc(k,quick):cardDoc(k,quick));cardStill(f,cardOf(h),em);if(f.isConnected&&!f._gone)cardInto(f,h)}catch(x){console.warn('card',x)}
- if(!quick){const u=await ph;const g=u&&f.shadowRoot&&f.shadowRoot.querySelector('[data-photo]');if(g){g.src=u;if(e)g.alt=e.name}}}
+async function cardShow(f){if(f.dataset.oc)return occShow(f);const em='em'in f.dataset,k=em?f.dataset.em:f.dataset.bd,e=em?k==='demo'?DEMO:E(S.eom[k]):E(k),ph=photoURL(e&&e.photo),quick=await lim(ph,120)||'',doc=u=>em?eomDoc(k,u):cardDoc(k,u),ok=()=>f.isConnected&&!f._gone;
+ try{let h=await doc(quick);cardStill(f,cardOf(h),em);if(!quick){const u=await ph;if(u&&ok()){h=await doc(u);cardStill(f,cardOf(h),em)}}if(ok())cPlay(f,()=>cardInto(f,h))}catch(x){console.warn('card',x)}}
 /* الصور تبقى محفوظة حتى لو كان مخزن المتصفح لا يعمل */
 if(!true){const g=getFile,p=putFile,K='hia-f-',old=id=>{try{const u=JSON.parse(localStorage.getItem(K+id));if(u){const r={blob:new Blob([Uint8Array.from(atob(u.d.split(',')[1]),c=>c.charCodeAt(0))],{type:u.type}),name:u.name,type:u.type,u:u.d};files.set(id,r);return r}}catch{}return null};
  getFile=async id=>{if(files.get(id)?.ok)return files.get(id);const f=await lim(g(id));if(f){if(!/^image/.test(f.type||''))return f;f.u=f.u||await lim(toURL(f.blob));if(f.u){f.ok=1;return f}files.delete(id)}return old(id)};
@@ -786,7 +793,7 @@ ACT.cheer=d=>{const e=d.id==='demo'?null:E(d.id);if(!e||!isGM())return;modal(`<f
 
 /* ---------- بطاقات المناسبات بتصاميمها كما أُرسلت ---------- */
 async function occShow(f){const k=f.dataset.oc;if(!OCD[k])return;f.innerHTML=`<img src="${CBG[k]}" alt="" style="display:block;width:100%;height:100%;object-fit:cover">`;
- try{const o=OCD[k]=OCD[k].h?OCD[k]:await(await fetch(`oc-${k}.json`)).json();if(!f.isConnected||f._gone)return;FACES();const R=f.shadowRoot||f.attachShadow({mode:'open'}),st=document.createElement('style'),c=document.createElement('div');c.id='card';c.innerHTML=o.h;c.querySelectorAll('[data-k]').forEach(e=>e.src=o.i[e.dataset.k]);st.textContent=o.c+':host{display:block;overflow:hidden}#card{max-width:none!important;width:100%;text-align:start;line-height:normal;letter-spacing:normal;word-spacing:normal;font-weight:400;font-size:16px;white-space:normal;text-transform:none;text-indent:0}';R.innerHTML='';R.append(st,c);runCard(f,R,st)}catch(x){console.warn('card',x)}}
+ cPlay(f,async()=>{try{const o=OCD[k]=OCD[k].h?OCD[k]:await(await fetch(`oc-${k}.json`)).json();if(!f.isConnected||f._gone||cCur!==f&&!$('#dlg').contains(f))return;FACES();const R=f.shadowRoot||f.attachShadow({mode:'open'}),st=document.createElement('style'),c=document.createElement('div');c.id='card';c.innerHTML=o.h;c.querySelectorAll('[data-k]').forEach(e=>e.src=o.i[e.dataset.k]);st.textContent=o.c+':host{display:block;overflow:hidden}#card{max-width:none!important;width:100%;text-align:start;line-height:normal;letter-spacing:normal;word-spacing:normal;font-weight:400;font-size:16px;white-space:normal;text-transform:none;text-indent:0}';R.innerHTML='';R.append(st,c);runCard(f,R,st)}catch(x){console.warn('card',x)}})}
 ACT.reply=d=>{const m=S.msgs.find(x=>x.id===d.id);if(!m||!canReply(m))return;const e=E(m.from),t=/^رد: /.test(m.title)?m.title:'رد: '+m.title;modal(`<form data-f="msg">${mh('رد على '+esc(e.name))}<p class="note q">${esc(m.body)}</p><input type="hidden" name="to" value="${esc(['hr','owner'].includes(e.role)&&!isHR()?'hr':e.id)}"><input type="hidden" name="kind" value="رسالة"><input type="hidden" name="title" value="${esc(t)}"><label class="f">نص الرد<textarea name="body" rows="3" required></textarea></label><button class="btn p">إرسال الرد</button></form>`)};
 /* ---------- أيام الأوف يدويًا ---------- */
 for(let m=1;m<128;m++){const l=[0,1,2,3,4,5,6].filter(d=>m>>d&1),k='c'+l.join('');Object.defineProperty(PAIRS,k,{value:l});Object.defineProperty(PN,k,{value:l.map(d=>DN[d]).join(' و')})}
